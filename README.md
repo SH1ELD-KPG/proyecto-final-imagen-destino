@@ -136,4 +136,4 @@ Abre `salidas/tablero.html` (o `salidas_ejemplo/tablero.html` tras la corrida de
 
 Axel Uriel Espitia Lara · axel.uriel.lara@outlook.com
 
-Estudiante de Ingeniería en Datos e Inteligencia Artificial.
+Estudiante de Ingeniería en Datos e Inteligencia Artificial en la Universidad de Guanajuato.
