@@ -135,3 +135,5 @@ Abre `salidas/tablero.html` (o `salidas_ejemplo/tablero.html` tras la corrida de
 ## Contacto
 
 Axel Uriel Espitia Lara · axel.uriel.lara@outlook.com
+
+Estudiante de Ingeniería en Datos e Inteligencia Artificial.
