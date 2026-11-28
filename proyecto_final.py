@@ -165,7 +165,7 @@ a{color:var(--acento)}
 :root[data-contraste="alto"] *:focus-visible{outline:3px solid var(--acento)!important;outline-offset:2px}
 @media(max-width:700px){.hallazgos,.cuadrantes-precio{grid-template-columns:1fr}main{padding-top:20px}.pestanas{flex-wrap:wrap;gap:0}.pestanas a{font-size:.9rem;padding:7px 8px}#mapa{height:400px}.metricas div{flex:1 1 125px}.control-accesibilidad{width:100%}}
 </style><!-- PLOTLY --></head>
-<body><header><div class="titulo-cabecera"><span id="tituloCabecera"><!-- TITULO --></span><small>Análisis automatizado de reseñas y opiniones</small></div>
+<body><header><div class="titulo-cabecera"><span id="tituloCabecera"><!-- TITULO --></span><small>Tópicos y similitudes entre fuentes</small></div>
 <div class="control-accesibilidad"><label for="paletaColor">Accesibilidad visual (paleta y contraste)</label><div class="fila-paleta"><select id="paletaColor">
 <optgroup label="Estándar y daltonismo">
 <option value="original">Predeterminada (marina oscura)</option>
@@ -1987,11 +1987,11 @@ def asistente_inicio(lector):
     carpeta = Path(__file__).resolve().parent
     args_prueba = [
         '--csv', str(carpeta / 'data'), '--texto', 'texto', '--fuente', 'fuente',
-        '--titulo', 'Análisis de reseñas y opiniones (ejemplo)',
+        '--titulo', 'Comparación de opiniones: imagen proyectada y percibida (ejemplo)',
         '--salida', str(carpeta / 'salidas_ejemplo'),
     ]
     print('\n====================================================================')
-    print('  Analizador de reseñas y opiniones en español')
+    print('  Comparador de textos y opiniones por fuente')
     print('====================================================================')
     print('  [1] Ejecutar la prueba predeterminada (carpeta data/ -> salidas_ejemplo)')
     print('  [2] Analizar un CSV (o carpeta) y escoger en qué columna está el texto')
@@ -2023,7 +2023,7 @@ def asistente_inicio(lector):
     tiene_enc, col_texto, col_fuente = seleccionar_columnas_interactivo(rutas)
     salida_sugerida = str(carpeta / ('salidas_ejemplo' if candidatas == [ruta_defecto] else 'salidas'))
     carpeta_salida = preguntar_consola('Carpeta donde guardar resultados', salida_sugerida)
-    titulo_tablero = preguntar_consola('Título para el tablero HTML', 'Análisis de reseñas y opiniones')
+    titulo_tablero = preguntar_consola('Título para el tablero HTML', 'Comparación de textos y opiniones por fuente')
 
     lista_args = [
         '--csv', *candidatas,
@@ -2051,7 +2051,7 @@ def argumentos():
     grupo_enc.add_argument('--con-encabezado', action='store_true', help='indica que la primera fila del CSV es encabezado')
     grupo_enc.add_argument('--sin-encabezado', action='store_true', help='indica que el CSV no tiene encabezado (usa Columna 1, 2, 3…)')
     lector.add_argument('--elegir-columna', action='store_true', help='muestra las columnas en consola para elegir cuál analizar')
-    lector.add_argument('--titulo', default='Análisis de reseñas y opiniones', help='título del tablero HTML')
+    lector.add_argument('--titulo', default='Comparación de textos y opiniones por fuente', help='título del tablero HTML')
     lector.add_argument('--paleta', default='original', choices=PALETAS_DISPONIBLES, help='paleta inicial accesible o de alto contraste')
     lector.add_argument('--salida', default='salidas', help='carpeta de salida')
     lector.add_argument('--contaminacion', type=float, default=.05, help='proporción esperada en Isolation Forest')
