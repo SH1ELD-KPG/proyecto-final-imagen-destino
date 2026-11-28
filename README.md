@@ -1,6 +1,8 @@
-# Analizador de reseñas y opiniones en español
+# Comparación de opiniones: imagen proyectada e imagen percibida
 
-El script único `proyecto_final.py` analiza uno o más archivos CSV de reseñas, comentarios u opiniones en español (por ejemplo, reseñas de un producto en Amazon, valoraciones de un servicio, encuestas de clientes o múltiples canales/tiendas). Produce tablas CSV auditables y un tablero HTML interactivo que abre sin conexión.
+`proyecto_final.py` compara textos de distintas fuentes: lo que una organización comunica y lo que las personas escriben en reseñas, comentarios o encuestas. A partir de archivos CSV con texto en español, identifica tópicos, calcula similitudes entre fuentes, detecta valores atípicos y genera un tablero HTML que abre sin conexión. También analiza sentimiento y menciones de precio.
+
+Puede aplicarse al turismo, a productos, a servicios o a otros temas. Para estudiar la imagen proyectada y la percibida, etiqueta por separado los textos de la organización y los de los usuarios. El programa compara esas fuentes; no asigna automáticamente cuál cumple cada papel.
 
 ## Instalación
 
@@ -21,9 +23,9 @@ El modelo de spaCy `es_core_news_md` se instala automáticamente con `requiremen
 
 ---
 
-## Cómo usar tus propios documentos con reseñas
+## Cómo usar tus propios textos
 
-Puedes alimentar el programa con **cualquier conjunto de reseñas o comentarios** (de un producto en Amazon, de varias tiendas, modelos de producto, sucursales o redes sociales), ya sea en **un solo archivo CSV**, en **varios archivos CSV separados** o indicando **una carpeta completa** que contenga varios `.csv`. Funciona tanto con **una sola fuente** como con **múltiples fuentes o categorías**.
+Puedes analizar textos en español de productos, servicios, instituciones o redes sociales. La entrada puede ser **un archivo CSV**, **varios CSV** o **una carpeta** con archivos `.csv`. Con una fuente obtienes sus tópicos y demás análisis; con varias también puedes compararlas.
 
 ### Estructura que deben tener los archivos CSV
 
@@ -82,7 +84,7 @@ Si deseas modificar la configuración predeterminada dentro del código (`asiste
 # Líneas 1988-1992 de proyecto_final.py (prueba predeterminada [1])
     args_prueba = [
         '--csv', str(carpeta / 'data'), '--texto', 'texto', '--fuente', 'fuente',
-        '--titulo', 'Análisis de reseñas y opiniones (ejemplo)',
+        '--titulo', 'Comparación de opiniones: imagen proyectada y percibida (ejemplo)',
         '--salida', str(carpeta / 'salidas_ejemplo'),
     ]
 ```
@@ -129,3 +131,7 @@ Abre `salidas/tablero.html` (o `salidas_ejemplo/tablero.html` tras la corrida de
 3. **Sentimiento y tópicos**: polaridad por fuente, tópicos descubiertos en el corpus con BERTopic, proyección LDA guiada, nubes o mapas por sentimiento y **las 10 reseñas más cercanas y las 10 más lejanas al centroide promedio de cada tópico**.
 4. **Comparación de tópicos y fuentes**: comparación libre entre cualquier par de fuentes o frente al promedio general del corpus (pesos temáticos, diferencias, polaridad, similitud coseno, mapa PCA y **las 10 reseñas más cercanas y más lejanas al centroide de cada tópico**).
 5. **Precio, valor y costo**: dispersión de similitud contra polaridad filtrable por fuente, las 10 reseñas más cercanas al concepto por fuente, frecuencia, tono y vocabulario monetario.
+
+## Contacto
+
+Axel Uriel Espitia Lara · axel.uriel.lara@outlook.com
